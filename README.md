@@ -103,7 +103,13 @@ The script reports **Deletion Zero** and **Deletion Blur** as mean AUC ± sample
 > [!NOTE]
 > Our method replaces a hand-specified reference-and-path rule with a distribution-level optimal-transport coupling. Under quadratic transport, this coupling supplies an input-conditioned reference endpoint, while the ideal characteristic is the corresponding straight displacement interpolation. Rectified Flow and Reflow provide a scalable approximation to this coupling and its endpoint-conditioned transport.
 
-The IG version uses the same flow-selected baseline and is equivalent to OTFlow-SHAP when the flow follows the ideal straight path. It can speed up attribution by interpolating directly from the baseline to the input, skipping the forward flow solve. [View the IG implementation](core/README.md#otflow-shap-ig-version)
+Under exact quadratic optimal transport, the optimal coupling pairs each input with a reference point. For these fixed endpoints, the path that minimizes kinetic action is the straight line traversed at constant speed. Each feature therefore changes at a constant rate along the path. Its attribution equals the change in its value from the reference to the input multiplied by the average partial derivative of the target score along the line. This is exactly Integrated Gradients (IG) with the reference selected by optimal transport.
+
+In practice, both versions invert the same learned flow to recover a reference for each input. Rectified Flow and Reflow approximate the optimal coupling, and the learned trajectory can still be curved. OTFlow-SHAP follows that trajectory, while the IG version connects the same endpoints with a straight line. The two paths can pass through regions where the classifier's gradients differ, so they can assign different contributions to individual features. Numerical errors in the ODE solve and in the approximation of the path integral can also affect the attributions.
+
+The IG version can speed up attribution by skipping the forward ODE solve. Once the reference is available, it constructs the interpolation points directly and evaluates the classifier's gradients along the straight line. If you have already saved the reference, you can also skip the inverse solve.
+
+[View the IG implementation](core/README.md#otflow-shap-ig-version)
 
 ## Use your own models
 
