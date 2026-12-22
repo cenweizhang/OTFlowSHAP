@@ -27,22 +27,22 @@
 Feature attributions often hide a critical modeling choice: they explain a prediction along a counterfactual path from a reference state to an input. Different baselines, interpolations, and generative trajectories define different paths and can therefore produce different explanations. We study this path ambiguity as a modeling problem. Our central question is whether the path can be chosen by a distribution-level transport process, rather than by a hand-designed interpolation or by the sensitivity geometry of the model being explained. We separate attribution into fixed-path credit allocation and path selection. For a fixed path, we prove that the Aumann–Shapley line integral is the unique attribution rule under fixed-path axioms and coordinate-trace separability. For path selection, we minimize kinetic action over flows that transport a reference distribution to the data distribution, yielding a transport-geodesic attribution principle. We instantiate this framework using Rectified Flow and derive stability bounds quantifying how vector-field approximation errors affect the resulting attributions. Experiments show that Reflow improves cross-seed attribution stability, while learned transport paths yield spatially coherent explanations with competitive deletion faithfulness among the evaluated path-based methods.
 
 ```math
-\operatorname{Attr}(f,\boldsymbol{x}) =
+\mathrm{Attr}(f,\boldsymbol{x}) =
 \underbrace{
-  \fcolorbox{#3478E5}{#E8F3FF}{$\displaystyle\color{black}
-    \,\Phi(f,\gamma_{\boldsymbol{x}})\,$}
+  {\color{#3478D4}\boxed{\;\Phi(f,\gamma_{\boldsymbol{x}})\;}}
 }_{\substack{\text{Aumann-Shapley}\\\text{credit allocation}}}
 \quad\text{with}\quad
 \underbrace{
-  \fcolorbox{#E87316}{#FFF1DF}{$\displaystyle\color{black}
+  {\color{#BD6317}\boxed{
     \begin{gathered}
-      (\rho^\star,\boldsymbol{v}^\star) \in
+      \;(\rho^\star,\boldsymbol{v}^\star) \in
       \arg\min_{(\rho,\boldsymbol{v}):p_0\to p_1}
-      \mathcal{A}(\rho,\boldsymbol{v}), \\
-      \gamma_{\boldsymbol{x}} = \operatorname{Char}_{\boldsymbol{x}}(\boldsymbol{v}^\star)
-    \end{gathered}$}
+      \mathcal{A}(\rho,\boldsymbol{v}),\; \\
+      \gamma_{\boldsymbol{x}} = \mathrm{Char}_{\boldsymbol{x}}(\boldsymbol{v}^\star)
+    \end{gathered}
+  }}
 }_{\substack{\text{transport-geodesic}\\\text{path selection}}}
-.
+\,.
 ```
 
 [Hugging Face checkpoints](https://huggingface.co/Vieeeen/otflow-shap-cifar10-1rf-100k) · [Core algorithm](core/README.md) · [OTFlow-SHAP (IG version)](core/README.md#otflow-shap-ig-version) · [Paper experiments](experiments/README.md#paper-map) · [Training](training/README.md)
